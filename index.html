@@ -23,7 +23,7 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 #yes{padding:.73em 1.2em;white-space:nowrap}
 #no{background:#fff;color:#4a1035}
 #no.run{position:fixed;margin:0;transition:left .15s,top .15s;z-index:5;white-space:nowrap}
-.flork{width:min(170px,45vw);border-radius:20px;border:3px solid #4a1035;margin:8px}
+.flork{width:min(220px,42vw);border-radius:20px;border:3px solid #4a1035;margin:8px}
 .big{font-size:5rem;margin:8px}
 .heart{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
@@ -33,36 +33,74 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 <body>
 <main>
   <section class="on" id="s1">
-    <h1 id="title"></h1>
-    <p>Scientists have studied this and confirmed: I still love you an unreasonable amount. 🔬💘</p>
-    <img class="flork" src="flork.png" alt="Stick-figure meme waving">
-    <br><button data-go="m0">Click me, cutie 🥺</button>
+    <img class="flork" src="happy.jpg" alt="Happy and blushing">
+    <h2><span id="title"></span></h2>
+    <p>I made you a little something. Please read till the end 🥺</p>
+    <button data-go="miss">Open it 💌</button>
   </section>
 
-  <div id="slides"></div>
-
-  <section id="more">
-    <img class="flork" src="flork.png" alt="Stick-figure meme waving">
-    <h2>Things I miss about us</h2>
-    <p>😹 Your laugh, especially at my bad jokes.</p>
-    <p>🍟 Sharing food, even when you take the best bite.</p>
-    <p>🌙 Saying goodnight to you.</p>
-    <p>🥔 Doing absolutely nothing together.</p>
-    <button data-go="s2">Keep going 🥹</button>
+  <section id="miss">
+    <img class="flork" src="blank.jpg" alt="Loading"><img class="flork" src="nosebleed.jpg" alt="Nosebleed">
+    <h2>Since we’ve been apart</h2>
+    <p>My brain keeps loading… and it only loads you. 🧠</p>
+    <p>Then I remember how pretty you are, and I’m done for. 😳</p>
+    <button data-go="broke">Next 👉</button>
   </section>
 
-  <section id="s2">
-    <img class="flork" src="flork.png" alt="Stick-figure meme waving">
-    <div class="big">🥺👉👈</div>
+  <section id="broke">
+    <img class="flork" src="brokenheart.jpg" alt="Holding a broken heart">
+    <h2>We broke up</h2>
+    <p>We had a rough time, and my heart hasn’t been the same. 💔</p>
+    <button data-go="angry">Next 👉</button>
+  </section>
+
+  <section id="angry">
+    <img class="flork" src="angry.jpg" alt="Shaking with anger">
+    <h2>I’m mad at myself</h2>
+    <p>For my part in it, and for how it hurt you.</p>
+    <button data-go="sorry">Next 👉</button>
+  </section>
+
+  <section id="sorry">
+    <img class="flork" src="slipper.png" alt="Holding a slipper">
     <h2>I’m really sorry</h2>
-    <p>We had a rough time and we broke up. I’m sorry for my part in it, and for how it hurt you. 💔</p>
-    <p>I don’t want to win arguments. I want to understand you, and do better. I’d love another chance at us. 🫶</p>
-    <button data-go="s3">One more thing… 👀</button>
+    <p>You can throw the slipper at me first. 🩴</p>
+    <p>I don’t want to win arguments. I want to understand you and do better. 🫶</p>
+    <button data-go="news">There’s something else… ✈️</button>
+  </section>
+
+  <section id="news">
+    <img class="flork" src="go_away.jpg" alt="Leaving with a bundle">
+    <h2>I have to go to Germany 🇩🇪</h2>
+    <p>I’ll be there for my final years, so it would be long distance.</p>
+    <p>I told myself not to worry about it, because what I feel for you is bigger than a map.</p>
+    <button data-go="sad">Next 👉</button>
+  </section>
+
+  <section id="sad">
+    <img class="flork" src="crying.jpg" alt="Crying in bed">
+    <h2>Then you heard the news</h2>
+    <p>You got really sad. And seeing you sad made me so sad too. 😢</p>
+    <button data-go="explain">Let me explain 🥹</button>
+  </section>
+
+  <section id="explain">
+    <img class="flork" src="tired.jpg" alt="Overwhelmed">
+    <h2>I know it’s a lot</h2>
+    <p>Missing each other and no quick hugs. It won’t always be easy.</p>
+    <p>I’m going for my studies and our chance to grow, not to get away from you.</p>
+    <button data-go="promise">Next 👉</button>
+  </section>
+
+  <section id="promise">
+    <img class="flork" src="rose.jpg" alt="Offering a rose">
+    <h2>Please don’t be sad 🌹</h2>
+    <p>I’ll do my best: I’ll call, I’ll text, I’ll make time for you, and we’ll plan when we can meet.</p>
+    <button data-go="s3">One question… 👀</button>
   </section>
 
   <section id="s3">
-    <img class="flork" src="flork.png" alt="Stick-figure meme waving">
-    <div class="big" id="face">🐱</div>
+    <img class="flork" src="happy.jpg" alt="Hopeful">
     <h2>Will you be my girlfriend again?</h2>
     <p id="taunt">Choose wisely 😌</p>
     <button id="yes">Yes 💖</button>
@@ -70,69 +108,18 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
   </section>
 
   <section id="s4">
-    <img class="flork" src="flork.png" alt="Stick-figure meme waving">
-    <div class="big">🥳🐱🥔🎉</div>
+    <img class="flork" src="hug.jpg" alt="Big hug">
     <h2>YAYYY! We’re us again!</h2>
     <p>Thank you for another chance. You’ve won unlimited hugs, one food date of your choice 🍜🧋 and me being extra sweet. Screenshot this and send it to me 📸</p>
   </section>
 </main>
 
 <script>
-// ===== EDIT THESE =====
+// ===== EDIT HER NAME =====
 const HER_NAME = "my love";
-// To use a photo: put it next to index.html and add img:"photo1.jpg"
-const MEMES = [
-  {img:"blank.jpg", text:"My brain trying to function without you"},
-  {img:"angry.jpg", text:"Me at myself for messing things up"},
-  {img:"brokenheart.jpg", text:"My heart since we broke up"},
-  {img:"rose.jpg", text:"Shyly bringing you a rose"},
-  {img:"nosebleed.jpg", text:"Me remembering how pretty you are"},
-  {img:"hug.jpg", text:"Me if you let me hug you again"},
-  {img:"flork.png", text:"Me pretending I don’t miss your texts"},
-  {emoji:"😿📦", text:"This cat is me without you"},
-  {img:"flork.png", text:"Me waving so you’ll notice me"},
-  {emoji:"🥔💖", text:"I’m just a potato, but I’m your potato"},
-  {emoji:"🍟👀", text:"“I’m not hungry.” *eats my fries*"},
-  {img:"flork.png", text:"Me practicing my apology"},
-  {emoji:"🐈🌹", text:"I brought you a flower (the cat helped)"},
-  {emoji:"🥔🛋️", text:"Couch potato seeks favorite cuddle partner"},
-  {img:"flork.png", text:"Me acting calm. I am not calm"},
-  {emoji:"🐧🪨", text:"A pebble, because you’re my person"},
-  {emoji:"😻💬", text:"Me when your name pops up"},
-  {img:"flork.png", text:"Me waiting for you to smile"}
-];
-// ======================
 
 const $ = id => document.getElementById(id);
 $("title").textContent = `I still love you, ${HER_NAME} 💖`;
-
-const PER_SLIDE = 3;
-const HEADINGS = ["Exhibit A 🐱","More evidence 🥔","Still not done 😹","Keep scrolling 🫶","Even more 🌹","Last batch, promise 💘"];
-const count = Math.ceil(MEMES.length / PER_SLIDE);
-for (let i = 0; i < count; i++) {
-  const slide = document.createElement("section");
-  slide.id = "m" + i;
-  const h = document.createElement("h2");
-  h.textContent = HEADINGS[i % HEADINGS.length];
-  const grid = document.createElement("div");
-  grid.className = "memes";
-  MEMES.slice(i * PER_SLIDE, (i + 1) * PER_SLIDE).forEach(m => {
-    const card = document.createElement("div");
-    card.className = "meme";
-    const top = document.createElement(m.img ? "img" : "div");
-    if (m.img) { top.src = m.img; top.alt = m.text; }
-    else top.textContent = m.emoji;
-    const caption = document.createElement("b");
-    caption.textContent = m.text;
-    card.append(top, caption);
-    grid.append(card);
-  });
-  const next = document.createElement("button");
-  next.textContent = "Next 👉";
-  next.dataset.go = i + 1 < count ? "m" + (i + 1) : "more";
-  slide.append(h, grid, next);
-  $("slides").append(slide);
-}
 
 function show(id){
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
@@ -142,7 +129,6 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dat
 
 const no = $("no"), yes = $("yes");
 const taunts = ["Oops, too slow 😜","Nice try 😂","That button is shy 🙈","Are you sure?? 🥺","My heart 💔","The Yes button looks nice, no? 👀","I can do this all day 🏃"];
-const faces = ["😿","🥔","🙀","😭","🐱"];
 let tries = 0, lastRun = 0;
 
 function runAway(e){
@@ -171,7 +157,6 @@ function runAway(e){
   no.style.left = x + "px";
   no.style.top = top + "px";
   $("taunt").textContent = taunts[tries % taunts.length];
-  $("face").textContent = faces[tries % faces.length];
   tries++;
   const size = Math.min(1 + tries * .1, 3); // 3 = max size
   yes.style.fontSize = `min(${1.2 * size}rem, 13vw)`;
@@ -185,7 +170,7 @@ yes.onclick = () => {
   for (let i = 0; i < 60; i++) {
     const h = document.createElement("span");
     h.className = "heart";
-    h.textContent = ["💖","🐱","🥔","✨","🌹"][i % 5];
+    h.textContent = ["💖","💘","🥰","✨","🌹"][i % 5];
     h.style.left = Math.random() * 95 + "vw";
     h.style.animationDelay = Math.random() * 2 + "s";
     h.onanimationend = () => h.remove();
