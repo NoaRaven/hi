@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Build pull requests without publishing them
+  pull_request:
+    branches: ["main"]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -37,6 +41,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     permissions:
       pages: write
       id-token: write
