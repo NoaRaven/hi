@@ -82,6 +82,12 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 const HER_NAME = "my love";
 // To use a photo: put it next to index.html and add img:"photo1.jpg"
 const MEMES = [
+  {img:"blank.jpg", text:"My brain trying to function without you"},
+  {img:"angry.jpg", text:"Me at myself for messing things up"},
+  {img:"brokenheart.jpg", text:"My heart since we broke up"},
+  {img:"rose.jpg", text:"Shyly bringing you a rose"},
+  {img:"nosebleed.jpg", text:"Me remembering how pretty you are"},
+  {img:"hug.jpg", text:"Me if you let me hug you again"},
   {img:"flork.png", text:"Me pretending I don’t miss your texts"},
   {emoji:"😿📦", text:"This cat is me without you"},
   {img:"flork.png", text:"Me waving so you’ll notice me"},
@@ -101,7 +107,7 @@ const $ = id => document.getElementById(id);
 $("title").textContent = `I still love you, ${HER_NAME} 💖`;
 
 const PER_SLIDE = 3;
-const HEADINGS = ["Exhibit A 🐱","More evidence 🥔","Still not done 😹","Last batch, promise 💘"];
+const HEADINGS = ["Exhibit A 🐱","More evidence 🥔","Still not done 😹","Keep scrolling 🫶","Even more 🌹","Last batch, promise 💘"];
 const count = Math.ceil(MEMES.length / PER_SLIDE);
 for (let i = 0; i < count; i++) {
   const slide = document.createElement("section");
