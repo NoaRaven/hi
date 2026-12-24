@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Nunito,sans-serif;background:#ffc9de radial-gradient(#fff6 12%,transparent 13%) 0 0/44px 44px;color:#4a1035;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;text-align:center;overflow-x:hidden}
+body{isolation:isolate;font-family:Nunito,sans-serif;background:#ffc9de radial-gradient(#fff6 12%,transparent 13%) 0 0/44px 44px;color:#4a1035;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;text-align:center;overflow-x:hidden}
 main{width:100%;max-width:720px}
 section{display:none}
 section.on{display:block}
@@ -28,6 +28,18 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 .heart{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.heart{display:none}#no.run{transition:none}}
+@media (prefers-reduced-motion:no-preference){
+section.on>*{animation:pop .6s ease both}
+section.on>:nth-child(2){animation-delay:.1s}
+section.on>:nth-child(3){animation-delay:.2s}
+section.on>:nth-child(4){animation-delay:.3s}
+section.on>:nth-child(n+5){animation-delay:.4s}
+section.on>.flork{animation:pop .6s ease both,float 3s ease-in-out .6s infinite}
+section.on>#yes{animation:beat 1.4s ease-in-out infinite}
+}
+@keyframes pop{from{opacity:0;translate:0 24px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes float{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:2deg}}
+@keyframes beat{0%,100%{scale:1}15%,45%{scale:1.05}30%{scale:1}}
 </style>
 </head>
 <body>
@@ -49,7 +61,7 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
   <section id="concert">
     <img class="flork" src="nosebleed.jpg" alt="Nosebleed">
     <h2>Remember this? 🎶</h2>
-    <p>That was my reaction when I got a random nosebleed at our first ever Riot concert. 🩸</p>
+    <p>That was me when I got a random nosebleed at our first ever Riot concert. 🩸</p>
     <p>You were so worried about me. I still think about how much you cared. 🥹</p>
     <button data-go="broke">Next 👉</button>
   </section>
@@ -57,14 +69,14 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
   <section id="broke">
     <img class="flork" src="brokenheart.jpg" alt="Holding a broken heart">
     <h2>We broke up</h2>
-    <p>We had a rough time, we got into a huge fight, we both were at fault... 💔</p>
+    <p>We had a rough time, and my heart hasn’t been the same. 💔</p>
     <button data-go="angry">Next 👉</button>
   </section>
 
   <section id="angry">
     <img class="flork" src="angry.jpg" alt="Shaking with anger">
-    <h2>I was mad and you were too</h2>
-    <p>And we couldn't properly think straight....</p>
+    <h2>I’m mad at myself</h2>
+    <p>For my part in it, and for how it hurt you.</p>
     <button data-go="sorry">Next 👉</button>
   </section>
 
@@ -72,37 +84,37 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
     <img class="flork" src="slipper.png" alt="Holding a slipper">
     <h2>I’m really sorry</h2>
     <p>You can throw the slipper at me first. 🩴</p>
-    <p>All we needed was a moment of Calmness so we could understand. 🫶</p>
+    <p>I don’t want to win arguments. I want to understand you and do better. 🫶</p>
     <button data-go="news">There’s something else… ✈️</button>
   </section>
 
   <section id="news">
     <img class="flork" src="goaway.jpg" alt="Leaving with a bundle">
-    <h2>I have to go to Germany </h2>
-    <p>I’ll be there for my final years plus work after grad, so it would be long distance T-T.</p>
-    <p>I told myself not to worry about it, because what I feel for you is bigger than that</p>
+    <h2>I have to go to Germany 🇩🇪</h2>
+    <p>I’ll be there for my final years, so it would be long distance.</p>
+    <p>I told myself not to worry about it, because what I feel for you is bigger than a map.</p>
     <button data-go="sad">Next 👉</button>
   </section>
 
   <section id="sad">
     <img class="flork" src="crying.jpg" alt="Crying in bed">
     <h2>Then you heard the news</h2>
-    <p>You got really sad. distancing yourself, acting cold And seeing you sad made me so sad too. It hurts 😢</p>
+    <p>You got really sad. And seeing you sad made me so sad too. 😢</p>
     <button data-go="space">Next 👉</button>
   </section>
 
   <section id="space">
-    <img class="flork" src="internally sad.jpg" alt="Calm outside, crying inside">
-    <h2>Normal outside, crying inside</h2>
+    <img class="flork" src="internally_sad.jpg" alt="Calm outside, crying inside">
+    <h2>Smiling outside, crying inside</h2>
     <p>You said we should stop seeing each other and practise the distance that’s coming in a few months, because you couldn’t handle it.</p>
-    <p>I was really sad, but there was nothing I could do. I wanted to argue with you but I am too tired, We fought for days.I dont want to fight anymore  😶</p>
+    <p>I was really sad, but there was nothing I could do. 😶</p>
     <button data-go="explain">Let me explain 🥹</button>
   </section>
 
   <section id="explain">
     <img class="flork" src="tired.jpg" alt="Overwhelmed">
     <h2>I know it’s a lot</h2>
-    <p>Missing each other and no hugs. It won’t always be easy.</p>
+    <p>Missing each other and no quick hugs. It won’t always be easy.</p>
     <p>I’m going for my studies and our chance to grow, not to get away from you.</p>
     <button data-go="promise">Next 👉</button>
   </section>
@@ -110,7 +122,7 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
   <section id="promise">
     <img class="flork" src="rose.jpg" alt="Offering a rose">
     <h2>Please don’t be sad 🌹</h2>
-    <p>I’ll do my best: I’ll call, I’ll text, I’ll make time for you! </p>
+    <p>I’ll do my best: I’ll call, I’ll text, I’ll make time for you, and we’ll plan when we can meet.</p>
     <button data-go="xmas">Wait, it’s Christmas 🎄</button>
   </section>
 
@@ -124,7 +136,7 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
   <section id="gift">
     <img class="flork" src="present.jpg" alt="Holding a present">
     <h2>I got you a little something</h2>
-    <p> It’s not as grand as a mansion, but I hope you enjoy it. It’s yours, whatever your answer is. 🎁</p>
+    <p>It’s not as grand as a mansion, but I hope you enjoy it. It’s yours, whatever your answer is. 🎁</p>
     <button data-go="s3">One question… 👀</button>
   </section>
 
@@ -141,7 +153,8 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
     <h2>YAYYY! We’re us again!</h2>
     <p>Thank you for giving us another chance. 🥹</p>
     <p>I know the distance scares you, and Germany won’t make it easy. I’ll do my best so you never have to wonder if you still matter to me. ✈️🤍</p>
-    <p>Merry Christmas, my love 📸</p>
+    <p>You worried about me at our first Riot concert. Now it’s my turn to take care of your heart. 🌹</p>
+    <p>Merry Christmas, my love. Screenshot this and send it to me 📸</p>
   </section>
 </main>
 
@@ -208,6 +221,20 @@ yes.onclick = () => {
     document.body.append(h);
   }
 };
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = ["💖","🤍","❄️","✨"][Math.floor(Math.random() * 4)];
+    h.style.left = Math.random() * 92 + "vw";
+    h.style.opacity = .6;
+    h.style.zIndex = -1;
+    h.style.animationDuration = "7s";
+    h.onanimationend = () => h.remove();
+    document.body.append(h);
+  }, 900);
+}
 </script>
 </body>
 </html>
