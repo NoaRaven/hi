@@ -34,11 +34,26 @@ section.on>:nth-child(2){animation-delay:.1s}
 section.on>:nth-child(3){animation-delay:.2s}
 section.on>:nth-child(4){animation-delay:.3s}
 section.on>:nth-child(n+5){animation-delay:.4s}
-section.on>.flork{animation:pop .6s ease both,float 3s ease-in-out .6s infinite}
+section.on>.flork{animation:pop .6s ease both,var(--move,float) var(--time,4s) ease-in-out .9s infinite alternate;will-change:transform}
+#s1,#s3{--move:float;--time:2.4s}
+#miss,#explain{--move:sway;--time:3s}
+#broke,#space,#xmas{--move:breathe;--time:2.2s}
+#concert,#sorry,#gift{--move:nod;--time:1.8s}
+#angry{--move:shiver;--time:1.2s}
+#news{--move:drift;--time:3.2s}
+#sad{--move:droop;--time:2.8s}
+#promise,#s4{--move:wave;--time:1.6s}
 section.on>#yes{animation:beat 1.4s ease-in-out infinite}
 }
 @keyframes pop{from{opacity:0;translate:0 24px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
-@keyframes float{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:2deg}}
+@keyframes float{to{transform:translateY(-10px)}}
+@keyframes sway{25%{transform:rotate(0)}50%{transform:rotate(3deg)}100%{transform:rotate(-3deg)}}
+@keyframes breathe{to{transform:scale(1.05)}}
+@keyframes nod{to{transform:translateY(-6px) rotate(3deg)}}
+@keyframes shiver{25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-2px)}}
+@keyframes drift{to{transform:translateX(14px)}}
+@keyframes droop{to{transform:translateY(7px) rotate(-3deg)}}
+@keyframes wave{to{transform:rotate(5deg) translateY(-4px)}}
 @keyframes beat{0%,100%{scale:1}15%,45%{scale:1.05}30%{scale:1}}
 </style>
 </head>
